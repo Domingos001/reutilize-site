@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Editar Material</h2>
+  <form action="{{ url_for('edit_material', mid=material.id) }}" method="post" class="form">
+    <label>Título</label>
+    <input type="text" name="title" value="{{ material.title }}" required>
+    <label>Descrição</label>
+    <textarea name="description">{{ material.description }}</textarea>
+    <label>Estado/Condição</label>
+    <input type="text" name="condition" value="{{ material.condition }}">
+    <label>Quantidade</label>
+    <input type="number" name="quantity" min="1" value="{{ material.quantity }}">
+    <label>Localização</label>
+    <input type="text" name="location" value="{{ material.location }}">
+    <button class="btn primary" type="submit">Salvar</button>
+  </form>
+{% endblock %}

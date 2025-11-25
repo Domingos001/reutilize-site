@@ -1,0 +1,273 @@
+/* =========================================================
+   Reutilize - CSS FINAL
+   Layout: Fluido (estilo X) + Glassmorphism suave nos cards
+   Tema: Roxo Pastel Moderno (claro/escuro) + transições
+   ========================================================= */
+
+/* ==============
+   VARIABLES
+   ============== */
+:root{
+  --primary: #8b5cf6;
+  --primary-600: #7c3aed;
+  --primary-400: #a78bfa;
+  --bg: #ffffff;
+  --surface: rgba(255,255,255,0.65); /* glass on light */
+  --surface-2: #fbfbff;
+  --muted: #6b7280;
+  --text: #071029;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-soft: 0 8px 30px rgba(16,24,40,0.06);
+  --glass-border: rgba(124,58,237,0.12);
+  --transition-fast: 180ms;
+  --transition-med: 320ms;
+  --container-max: 1300px;
+}
+
+/* dark theme */
+:root[data-theme="dark"]{
+  --primary: #b59cff;
+  --primary-600: #a78bfa;
+  --primary-400: #d6ccff;
+  --bg: linear-gradient(180deg,#041025,#071426);
+  --surface: rgba(255,255,255,0.03); /* subtle glass dark */
+  --surface-2: rgba(11,18,32,0.6);
+  --muted: #94a3b8;
+  --text: #e9f0ff;
+  --shadow-soft: 0 18px 60px rgba(2,6,23,0.6);
+  --glass-border: rgba(167,139,250,0.06);
+}
+
+/* ==============
+   BASE RESET & TYPO
+   ============== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  transition:background var(--transition-med) ease, color var(--transition-med) ease;
+}
+
+/* Container */
+.container{
+  max-width: var(--container-max);
+  margin:0 auto;
+  padding:20px;
+}
+
+/* ==============
+   HEADER
+   ============== */
+.header{
+  position:sticky;top:0;z-index:140;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-soft);
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  transition: transform var(--transition-fast), background var(--transition-med);
+}
+:root[data-theme="dark"] .header{
+  background: linear-gradient(180deg, rgba(7,20,37,0.85), rgba(7,20,37,0.95));
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.header .container{
+  display:flex;align-items:center;gap:18px;justify-content:space-between;
+}
+.brand a{color:var(--primary);font-weight:700;font-size:20px;text-decoration:none}
+.search-area{flex:1;margin:0 18px}
+.search-form{display:flex;align-items:center;gap:8px}
+.search-form input{
+  width:100%;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,0.06);
+  background:transparent;color:var(--text);
+  outline:none;
+  transition:box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.search-form input:focus{box-shadow:0 10px 30px rgba(124,58,237,0.08);border-color:var(--primary-400)}
+.search-form button{
+  padding:9px 14px;border-radius:999px;background:linear-gradient(90deg,var(--primary-600),var(--primary));color:#fff;border:none;cursor:pointer;
+}
+
+/* nav-right minimal icons/buttons */
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:none;background:transparent;color:var(--text);cursor:pointer;font-weight:600;transition:transform var(--transition-fast)}
+.btn.small{padding:6px 8px;font-size:13px;border-radius:8px}
+.btn.primary{background:linear-gradient(90deg,var(--primary-600),var(--primary));color:#fff;box-shadow:0 10px 30px rgba(124,58,237,0.08)}
+.btn.ghost{border:1px solid rgba(15,23,42,0.04);background:transparent}
+
+/* ==============
+   LAYOUT FLUID (FEED + SIDEBAR)
+   ============== */
+.main-grid{
+  display:grid;
+  grid-template-columns: minmax(320px, 1fr) 340px;
+  gap:24px;
+  align-items:start;
+  margin-top:18px;
+}
+@media (max-width:1100px){
+  .main-grid{grid-template-columns:1fr}
+}
+
+/* left + right helpers */
+.left-col{min-height:420px}
+.right-col{position:relative}
+
+/* ==============
+   GLASS CARD (PRIMARY STYLE)
+   ============== */
+.card{
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding:16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-med), border-color var(--transition-fast);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--glass-border);
+}
+
+/* special variant for stronger glass */
+.card.glass-strong{
+  background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.35));
+  border: 1px solid rgba(255,255,255,0.35);
+}
+:root[data-theme="dark"] .card.glass-strong{
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(167,139,250,0.04);
+}
+
+/* card head */
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.card h3{margin:0;font-size:18px;color:var(--primary-600)}
+.meta{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* ==============
+   FEED CARDS GRID (single column fluid)
+   ============== */
+.feed{display:flex;flex-direction:column;gap:18px}
+.feed .card{width:100%}
+
+/* excerpt text */
+.card p{font-size:14px;color:var(--text);margin:8px 0;line-height:1.45}
+
+/* actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* ==============
+   AVATAR & USER
+   ============== */
+.avatar{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;display:inline-block;margin-right:10px;border:3px solid rgba(255,255,255,0.6);box-shadow:0 6px 20px rgba(124,58,237,0.06)
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ==============
+   FORM STYLES
+   ============== */
+.form{background:var(--surface-2);padding:18px;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);max-width:840px}
+.form label{display:block;font-weight:700;margin-top:12px}
+.form input,.form textarea,.form select{
+  width:100%;padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);margin-top:8px;background:transparent;color:var(--text);
+  transition:box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.form input:focus,.form textarea:focus,.form select:focus{box-shadow:0 10px 30px rgba(124,58,237,0.08);border-color:var(--primary-400);outline:none}
+.form button{margin-top:14px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,var(--primary-600),var(--primary));color:#fff;border:none;cursor:pointer;}
+
+/* double column helper */
+.row{display:flex;gap:12px}
+.row .col{flex:1}
+
+/* ==============
+   SIDEBAR (right)
+   ============== */
+.sidebar .card{margin-bottom:14px}
+.sidebar h4{margin-bottom:8px}
+
+/* ==============
+   FRIENDS LIST
+   ============== */
+.friend-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;transition:background var(--transition-fast)}
+.friend-item:hover{background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(167,139,250,0.02))}
+.friend-item.active{background:linear-gradient(90deg, rgba(139,92,246,0.12), rgba(167,139,250,0.04));box-shadow:inset 0 0 0 1px rgba(139,92,246,0.06)}
+
+/* ==============
+   CHAT STYLES
+   ============== */
+.chat-wrap{display:flex;gap:14px;align-items:flex-start}
+.chat-list{width:320px;padding:12px;border-radius:12px;background:var(--surface-2);box-shadow:var(--shadow-soft)}
+.chat-window{flex:1;display:flex;flex-direction:column;gap:8px}
+.messages-box{flex:1;padding:16px;border-radius:14px;background:var(--surface);overflow:auto;box-shadow:var(--shadow-soft)}
+.message{display:inline-block;padding:12px 16px;border-radius:18px;margin:8px 0;max-width:72%;word-wrap:break-word;line-height:1.35}
+.message.me{background:linear-gradient(90deg,var(--primary-600),var(--primary));color:#fff;margin-left:auto;box-shadow:0 8px 28px rgba(124,58,237,0.12)}
+.message.them{background:rgba(15,23,42,0.04);color:var(--text);box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+#chat-form{display:flex;gap:10px;padding-top:8px}
+#chat-input{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);background:transparent;color:var(--text)}
+
+/* ==============
+   TABLE (HISTORY)
+   ============== */
+.table{width:100%;border-collapse:collapse;background:transparent;border-radius:10px;overflow:hidden}
+.table th,.table td{padding:12px;text-align:left;border-bottom:1px solid rgba(15,23,42,0.04);font-size:14px;color:var(--text)}
+.table thead th{background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(167,139,250,0.02));font-weight:700;color:var(--primary-600)}
+
+/* ==============
+   FOOTER
+   ============== */
+.footer{padding:18px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+
+/* ==============
+   ANIMATIONS & TRANSITIONS
+   ============== */
+.fade-up{animation:fadeUp .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* subtle hover scale */
+.click-scale{transition:transform var(--transition-fast),box-shadow var(--transition-fast)}
+.click-scale:hover{transform:translateY(-4px)}
+
+/* ==============
+   SCROLLBAR STYLING
+   ============== */
+:root::-webkit-scrollbar{width:10px;height:10px}
+:root::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary-400),var(--primary));border-radius:20px;opacity:0.6}
+:root[data-theme="dark"]::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--primary-600))}
+
+/* ==============
+   RESPONSIVE ADJUSTMENTS
+   ============== */
+@media (max-width:1100px){
+  .container{padding:16px}
+  .search-area{margin:12px 0}
+  .main-grid{grid-template-columns:1fr}
+  .chat-list{display:none}
+}
+@media (max-width:480px){
+  .search-form input{padding:8px}
+  .brand a{font-size:18px}
+  .btn.primary{padding:8px 10px}
+  .card{padding:12px}
+  .grid{grid-template-columns:1fr}
+}
+
+/* ==============
+   UTILITIES
+   ============== */
+.mt-8{margin-top:8px}
+.mb-8{margin-bottom:8px}
+.text-muted{color:var(--muted)}
+.center{text-align:center}

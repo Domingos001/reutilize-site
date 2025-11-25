@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="left-col">
+    <h2>Pedidos de amizade</h2>
+    {% if requests %}
+      {% for r in requests %}
+        <div class="card">
+          <p><strong>{{ r.requester_name }}</strong></p>
+          <form action="{{ url_for('respond_friend') }}" method="post">
+            <input type="hidden" name="fid" value="{{ r.id }}">
+            <button name="action" value="accept" class="btn primary">Aceitar</button>
+            <button name="action" value="reject" class="btn">Recusar</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Sem pedidos.</p>
+    {% endif %}
+
+    <h2>Meus Amigos</h2>
+    {% if friends %}
+      {% for f in friends %}
+        <div class="card">
+          <p><strong>{{ f.name }}</strong></p>
+          <a href="{{ url_for('chat_page') }}" class="btn">Conversar</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Sem amigos.</p>
+    {% endif %}
+  </div>
+{% endblock %}

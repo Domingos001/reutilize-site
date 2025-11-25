@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Histórico de Ações</h2>
+  {% if logs|length == 0 %}
+    <p>Sem registros ainda.</p>
+  {% else %}
+    <table class="table">
+      <thead>
+        <tr><th>Data</th><th>Material</th><th>Usuário</th><th>Ação</th><th>Observação</th></tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+          <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.material_title or '-' }}</td>
+            <td>{{ log.user_name or '-' }}</td>
+            <td>{{ log.action }}</td>
+            <td>{{ log.notes or '-' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

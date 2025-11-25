@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Cadastrar Material</h2>
+  <form action="{{ url_for('add_material') }}" method="post" class="form">
+    <label>Título</label>
+    <input type="text" name="title" required>
+    <label>Descrição</label>
+    <textarea name="description"></textarea>
+    <label>Estado/Condição</label>
+    <input type="text" name="condition" placeholder="ex: bom, usado, novo">
+    <label>Quantidade</label>
+    <input type="number" name="quantity" min="1" value="1">
+    <label>Localização</label>
+    <input type="text" name="location" placeholder="Bairro / Escola">
+    <button class="btn primary" type="submit">Cadastrar</button>
+  </form>
+{% endblock %}

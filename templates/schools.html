@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="left-col">
+    <h2>Escolas / Pontos de Troca</h2>
+    <a href="{{ url_for('add_school') }}" class="btn primary">Cadastrar Escola</a>
+    <div class="grid">
+      {% for s in schools %}
+        <div class="card">
+          <h3>{{ s.name }}</h3>
+          <p><strong>Endereço:</strong> {{ s.address or '-' }}</p>
+          <p><strong>Contato:</strong> {{ s.contact or '-' }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="right-col">
+    <section class="card small">
+      <h4>Ajuda</h4>
+      <p>Cadastre escolas para servir como pontos de troca.</p>
+    </section>
+  </aside>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="left-col">
+    <h2>Materiais Disponíveis</h2>
+    <div class="grid">
+      {% for m in materials %}
+        <div class="card">
+          <div class="card-head">
+            <h3>{{ m.title }}</h3>
+            <span class="meta">Por: {{ m.owner_name or 'Anônimo' }} • {{ m.created_at }}</span>
+          </div>
+          <p>{{ m.description }}</p>
+          <p><strong>Estado:</strong> {{ m.condition or 'Não informado' }}</p>
+          <p><strong>Quantidade:</strong> {{ m.quantity }}</p>
+          <p><strong>Escola/Local:</strong> {{ m.school_name or '-' }}</p>
+          <div class="actions">
+            {% if user and user.id == (m.owner_id or 0) %}
+              <a class="btn" href="{{ url_for('edit_material', mid=m.id) }}">Editar</a>
+              <form action="{{ url_for('delete_material_route', mid=m.id) }}" method="post" style="display:inline">
+                <button class="btn danger" type="submit" onclick="return confirm('Excluir material?')">Excluir</button>
+              </form>
+            {% else %}
+              {% if user %}
+                <form action="{{ url_for('request_material', mid=m.id) }}" method="post" style="display:inline">
+                  <button class="btn primary" type="submit">Solicitar</button>
+                </form>
+              {% else %}
+                <a class="btn" href="{{ url_for('login') }}">Entrar para solicitar</a>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="right-col">
+    <section class="card small">
+      <h4>Escolhas rápidas</h4>
+      <a href="{{ url_for('schools') }}" class="btn">Ver Escolas</a>
+      <a href="{{ url_for('friends') }}" class="btn">Meus Amigos</a>
+    </section>
+
+    <section class="card small">
+      <h4>Últimas ações</h4>
+      <p>Ex.: 5 materiais cadastrados esta semana.</p>
+    </section>
+  </aside>
+{% endblock %}

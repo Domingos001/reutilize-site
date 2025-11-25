@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="form-wrap">
+    <h2>Cadastrar Escola</h2>
+    <form action="{{ url_for('add_school') }}" method="post" class="form">
+      <label>Nome</label>
+      <input name="name" required>
+      <label>Endereço</label>
+      <input name="address">
+      <label>Contato</label>
+      <input name="contact">
+      <button class="btn primary" type="submit">Salvar</button>
+    </form>
+  </div>
+{% endblock %}

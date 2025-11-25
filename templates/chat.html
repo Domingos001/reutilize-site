@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="chat-wrap">
+    <aside class="chat-list">
+      <h3>Conversas</h3>
+      <ul id="friends-list">
+        {% for f in friends %}
+          <li data-id="{{ f.id }}" class="friend-item">{{ f.name }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+    <section class="chat-window">
+      <div id="messages" class="messages-box"></div>
+      <form id="chat-form">
+        <input id="chat-input" placeholder="Digite uma mensagem..." autocomplete="off"/>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const CURRENT_USER = {{ user.id }};
+  </script>
+{% endblock %}
